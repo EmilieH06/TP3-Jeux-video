@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 530423086720668341}
   - component: {fileID: -7187814750907930281}
+  - component: {fileID: 6130630123264403388}
   m_Layer: 0
   m_Name: Pine_tree
   m_TagString: Untagged
@@ -82,6 +83,29 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &6130630123264403388
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4936530724998089411}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.7
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0.25, y: 0, z: 0.25}
 --- !u!1001 &3704069281251030251
 PrefabInstance:
   m_ObjectHideFlags: 0
