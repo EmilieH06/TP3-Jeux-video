@@ -6,6 +6,7 @@ public class PlayerLight : MonoBehaviour
     //https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/lighting-reference/lighting-window
     [SerializeField] private Light playerLight;
     [SerializeField, Range(100f, 0f)] private float lightPercentage;
+    private const float MAX_LIGHT_PERCENTAGE = 100f;
     private const float BASE_RANGE = 5f;
     private const float MIN_RANGE = 1f;
     private float range;
@@ -59,6 +60,15 @@ public class PlayerLight : MonoBehaviour
     public void OnLightBrightened(float percentage)
     {
         lightPercentage += percentage;
+        if (lightPercentage > MAX_LIGHT_PERCENTAGE)
+        {
+            lightPercentage = MAX_LIGHT_PERCENTAGE;
+        }
+    }
+
+    public float GetLightPercentage()
+    {
+        return lightPercentage;
     }
 
     public bool IsLightAlive()
