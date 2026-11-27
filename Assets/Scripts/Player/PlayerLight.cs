@@ -1,0 +1,73 @@
+using System;
+using UnityEngine;
+
+public class PlayerLight : MonoBehaviour
+{
+    //https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/lighting-reference/lighting-window
+    [SerializeField] private Light playerLight;
+    [SerializeField, Range(100f, 0f)] private float lightPercentage;
+    private const float BASE_RANGE = 5f;
+    private const float MIN_RANGE = 1f;
+    private float range;
+    private const float BASE_INTENSITY = 2f;
+    private const float MIN_INTENSITY = 0.1f;
+    private float intensity;
+    private float lightConsumeTimer = 0f;
+    private float maxLightConsumeTimer = 0.1f;
+    private int lastReachedThreshold = 100;
+    void Awake()
+    {
+        intensity = BASE_INTENSITY;
+        range = BASE_RANGE;
+    }
+
+    void Update()
+    {
+        OnLightConsume();
+        IsLightAlive();
+    }
+
+    void OnLightConsume()
+    {
+        lightConsumeTimer += Time.deltaTime;
+
+        if (maxLightConsumeTimer < lightConsumeTimer)
+        {
+            lightPercentage -= 0.5f;
+            //https://docs.unity3d.com/6000.2/Documentation/ScriptReference/Mathf.Clamp01.html
+            float percentage = Mathf.Clamp01(lightPercentage / 100f);
+
+            //https://discussions.unity.com/t/increment-value-depending-on-other-value/197014/2
+            range = Mathf.Lerp(MIN_RANGE, BASE_RANGE, percentage);
+            intensity = Mathf.Lerp(MIN_INTENSITY, BASE_INTENSITY, percentage);
+
+            playerLight.intensity = intensity;
+            playerLight.range = range;
+
+            lightConsumeTimer = 0f;
+
+            int currentThreshold = (int)Math.Ceiling(lightPercentage / 10f) * 10;
+            if (currentThreshold < lastReachedThreshold)
+            {
+                lastReachedThreshold = currentThreshold;
+
+                maxLightConsumeTimer += 0.05f;
+            }
+        }
+    }
+
+    public void OnLightBrightened(float percentage)
+    {
+        lightPercentage += percentage;
+    }
+
+    public bool IsLightAlive()
+    {
+        if (lightPercentage <= 0) {
+            lightPercentage = 0;
+            Debug.Log("dead");
+            return false;
+        }
+        return true;
+    }
+}

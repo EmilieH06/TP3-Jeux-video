@@ -1461,6 +1461,7 @@ GameObject:
   - component: {fileID: 77141670}
   - component: {fileID: 77141671}
   - component: {fileID: 77141672}
+  - component: {fileID: 77141673}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -1562,6 +1563,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynamicLightFog
   playerLight: {fileID: 809258426}
+--- !u!114 &77141673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77141667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2a3c62399749e24982c48020f98edee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerLight: {fileID: 809258426}
+  lightPercentage: 100
 --- !u!1001 &83085412
 PrefabInstance:
   m_ObjectHideFlags: 0
