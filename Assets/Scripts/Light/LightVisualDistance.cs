@@ -1,13 +1,16 @@
 
 using UnityEngine;
+//Voir script DynamicLightFog
 
 public class LightVisualDistance : MonoBehaviour
 {
     [SerializeField] private Transform player;
     [SerializeField] private MeshRenderer visualRenderer;
     [SerializeField] private Light sourceLight;
+    [SerializeField] private PlayerLight playerLight;
 
-    private float disappearDistance = 5f;
+    private const float BASE_DISTANCE = 5f;
+    private const float MIN_DISTANCE = 1f;
 
     private MaterialPropertyBlock propertyBlock;
 
@@ -18,8 +21,14 @@ public class LightVisualDistance : MonoBehaviour
 
     private void Update()
     {
-        if (player == null || visualRenderer == null)
+        if (player == null || visualRenderer == null || playerLight == null)
             return;
+
+        float disappearDistance = Mathf.Lerp(
+            MIN_DISTANCE,
+            BASE_DISTANCE,
+            Mathf.Clamp01(playerLight.GetLightPercentage() / 100f)
+        );
 
         float distance = Vector3.Distance(
             player.position,

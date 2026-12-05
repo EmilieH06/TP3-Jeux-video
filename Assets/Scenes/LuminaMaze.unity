@@ -3043,7 +3043,7 @@ Transform:
   m_GameObject: {fileID: 149649939}
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0.000000111758666}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 3.5, y: -2.8, z: -5.3}
   m_LocalScale: {x: 15, y: 15, z: 15}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3065,6 +3065,7 @@ MonoBehaviour:
   player: {fileID: 77141669}
   visualRenderer: {fileID: 149649943}
   sourceLight: {fileID: 344952472}
+  playerLight: {fileID: 77141673}
 --- !u!23 &149649943
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13643,7 +13644,7 @@ Transform:
   m_GameObject: {fileID: 728439331}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000078231075, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -3.5, y: 2.8, z: 5.3}
   m_LocalScale: {x: 15, y: 15, z: 15}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13665,6 +13666,7 @@ MonoBehaviour:
   player: {fileID: 77141669}
   visualRenderer: {fileID: 728439335}
   sourceLight: {fileID: 1567286302}
+  playerLight: {fileID: 77141673}
 --- !u!23 &728439335
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16176,8 +16178,8 @@ Transform:
   m_GameObject: {fileID: 841948985}
   serializedVersion: 2
   m_LocalRotation: {x: -0.12575595, y: -0.6958344, z: -0.12575595, w: 0.6958344}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 99.999985, y: 100, z: 99.99997}
+  m_LocalPosition: {x: -55.4, y: 20.7, z: -0}
+  m_LocalScale: {x: 50, y: 50, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2135674952}
@@ -16198,6 +16200,7 @@ MonoBehaviour:
   player: {fileID: 77141669}
   visualRenderer: {fileID: 841948989}
   sourceLight: {fileID: 2135674954}
+  playerLight: {fileID: 77141673}
 --- !u!135 &841948988
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -33045,7 +33048,7 @@ Transform:
   m_GameObject: {fileID: 1665245133}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.50000006, z: -0.5, w: 0.50000006}
-  m_LocalPosition: {x: 137.90628, y: 376.2644, z: 0}
+  m_LocalPosition: {x: 127, y: 253, z: 0}
   m_LocalScale: {x: 99.999985, y: 99.99997, z: 99.99998}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33145,6 +33148,7 @@ MonoBehaviour:
   player: {fileID: 77141669}
   visualRenderer: {fileID: 1665245136}
   sourceLight: {fileID: 1738573905}
+  playerLight: {fileID: 77141673}
 --- !u!1 &1667360987
 GameObject:
   m_ObjectHideFlags: 0
@@ -35066,7 +35070,7 @@ Transform:
   m_GameObject: {fileID: 1738573902}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.4, z: 0.81}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
