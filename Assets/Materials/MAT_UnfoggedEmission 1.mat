@@ -25,8 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _GlowIntensity: 1
-    - _GlowPower: 3
+    - _GlowIntensity: 3
+    - _GlowPower: 2
     - _GlowSize: 1
     m_Colors:
     - _BaseColor: {r: 0.9245283, g: 0.54250616, b: 0.54250616, a: 1}
