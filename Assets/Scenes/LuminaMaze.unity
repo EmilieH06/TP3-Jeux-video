@@ -410,7 +410,6 @@ GameObject:
   - component: {fileID: 13893480}
   - component: {fileID: 13893483}
   - component: {fileID: 13893482}
-  - component: {fileID: 13893481}
   m_Layer: 10
   m_Name: Body
   m_TagString: Untagged
@@ -433,27 +432,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2064344705}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &13893481
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 13893479}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5000005
-  m_Center: {x: 0.0000019073486, y: 0.0000038146973, z: 0.000015258789}
 --- !u!23 &13893482
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1574,9 +1552,10 @@ GameObject:
   - component: {fileID: 77141671}
   - component: {fileID: 77141672}
   - component: {fileID: 77141673}
+  - component: {fileID: 77141674}
   m_Layer: 8
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1689,6 +1668,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerLight: {fileID: 809258426}
   lightPercentage: 100
+  brightenRedLightPercentage: 25
+  brightenBlueLightPercentage: 15
+  brightenGreenLightPercentage: 20
+--- !u!114 &77141674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77141667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81559090403430c4ab87eacf8f3ff8b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnteringConsumeLight
+  playerLight: {fileID: 77141673}
 --- !u!1001 &83085412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21164,7 +21159,6 @@ GameObject:
   - component: {fileID: 1053087242}
   - component: {fileID: 1053087245}
   - component: {fileID: 1053087244}
-  - component: {fileID: 1053087243}
   m_Layer: 10
   m_Name: Body
   m_TagString: Untagged
@@ -21187,27 +21181,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1071017151}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1053087243
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053087241}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5000005
-  m_Center: {x: 0.0000019073486, y: 0.0000038146973, z: 0.000015258789}
 --- !u!23 &1053087244
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21340,6 +21313,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1058709135}
+  - component: {fileID: 1058709136}
+  - component: {fileID: 1058709138}
   m_Layer: 11
   m_Name: RedLight
   m_TagString: Lights
@@ -21355,7 +21330,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058709134}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.17784584, w: 0.9840584}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.1950026, y: 0.23686707, z: 2.2904599}
   m_LocalScale: {x: 0.0016999998, y: 0.0016999998, z: 0.0015}
   m_ConstrainProportionsScale: 0
@@ -21364,6 +21339,40 @@ Transform:
   - {fileID: 702550447}
   m_Father: {fileID: 144778818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1058709136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058709134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd55128adf34b0046a7f01562942b6c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumeLight
+  lightType: 0
+--- !u!135 &1058709138
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058709134}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1060552569
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21893,6 +21902,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1071017151}
+  - component: {fileID: 1071017152}
+  - component: {fileID: 1071017154}
   m_Layer: 11
   m_Name: BlueLight
   m_TagString: Lights
@@ -21908,7 +21919,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1071017150}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.17784584, w: 0.9840584}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.1950026, y: 0.23686707, z: 2.2904599}
   m_LocalScale: {x: 0.0016999998, y: 0.0016999998, z: 0.0015}
   m_ConstrainProportionsScale: 0
@@ -21917,6 +21928,40 @@ Transform:
   - {fileID: 601627800}
   m_Father: {fileID: 144778818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1071017152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071017150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd55128adf34b0046a7f01562942b6c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumeLight
+  lightType: 2
+--- !u!135 &1071017154
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071017150}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1072028752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28411,7 +28456,6 @@ GameObject:
   - component: {fileID: 1409072138}
   - component: {fileID: 1409072142}
   - component: {fileID: 1409072141}
-  - component: {fileID: 1409072139}
   m_Layer: 10
   m_Name: Body
   m_TagString: Untagged
@@ -28434,27 +28478,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1058709135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1409072139
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1409072137}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5000005
-  m_Center: {x: 0.0000019073486, y: 0.0000038146973, z: 0.000015258789}
 --- !u!23 &1409072141
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42700,6 +42723,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2064344705}
+  - component: {fileID: 2064344706}
+  - component: {fileID: 2064344707}
   m_Layer: 11
   m_Name: GreenLight
   m_TagString: Lights
@@ -42715,7 +42740,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2064344704}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.17784584, w: 0.9840584}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.1950026, y: 0.23686707, z: 2.2904599}
   m_LocalScale: {x: 0.0016999998, y: 0.0016999998, z: 0.0015}
   m_ConstrainProportionsScale: 0
@@ -42724,6 +42749,40 @@ Transform:
   - {fileID: 1070974549}
   m_Father: {fileID: 144778818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2064344706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064344704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd55128adf34b0046a7f01562942b6c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumeLight
+  lightType: 1
+--- !u!135 &2064344707
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064344704}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &2066489846
 PrefabInstance:
   m_ObjectHideFlags: 0
