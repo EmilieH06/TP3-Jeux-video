@@ -96,7 +96,6 @@ public class PlayerLight : MonoBehaviour
     {
         if (lightPercentage <= 0) {
             lightPercentage = 0;
-            Debug.Log("dead");
             return false;
         }
         return true;

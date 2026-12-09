@@ -4,27 +4,49 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    private InputAction quitAction;
+    private static GameManager instance = null;
+    public static GameManager Instance { get { return instance; } }
+    private InputAction pauseAction;
+    private bool isPaused = false;
 
+    void Awake()
+    {
+        if (instance == null)
+            instance = this;
+
+        else if (instance != this)
+            Destroy(gameObject);
+
+        DontDestroyOnLoad(gameObject);
+    }
     private void Start()
     {
-        quitAction = InputSystem.actions.FindAction("Quit");
+        pauseAction = InputSystem.actions.FindAction("Pause");
     }
 
     private void Update()
     {
-        ManageQuitGame();
+        ManagePauseGame();
+    }
+    public bool IsGamePaused()
+    {
+        return isPaused;
     }
 
-    private void ManageQuitGame()
+    private void ManagePauseGame()
     {
-        if (quitAction.WasPerformedThisFrame())
+        if (pauseAction.WasPerformedThisFrame())
         {
-#if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
-#else
-            Application.Quit();
-#endif
+            isPaused = !isPaused;
+
+            if (isPaused)
+            {
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                Time.timeScale = 1f;
+            }
         }
     }
 }

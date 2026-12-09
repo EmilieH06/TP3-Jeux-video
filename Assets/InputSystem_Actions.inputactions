@@ -37,19 +37,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Quit",
-                    "type": "Button",
-                    "id": "abaf3458-87fa-40d1-8c09-50b722e0721e",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Pause",
                     "type": "Button",
-                    "id": "bd5cc121-1ded-4e40-8c7c-9cd04cde56d1",
+                    "id": "abaf3458-87fa-40d1-8c09-50b722e0721e",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -175,7 +165,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Quit",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -183,28 +173,6 @@
                     "name": "",
                     "id": "bff084a5-be0a-4775-89c4-f5756e22619e",
                     "path": "<Gamepad>/select",
-                    "interactions": "Hold(duration=1)",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Quit",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b6657212-b089-4c9d-b7ea-9113689551c1",
-                    "path": "<Keyboard>/p",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Pause",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "19c402cb-2e6e-4fd3-8306-6211042d45ef",
-                    "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

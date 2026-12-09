@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    private GameManager gameManager;
     [SerializeField] private float speed = 2f;
 
     private CharacterController characterController;
@@ -14,8 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private float rotationTime = 0.1f;
     private float rotationSpeed;
 
-    //On a très rarement une gravité réelle dans un jeu de plateforme, celle-ci donnerait un effet de "flottement"
-    private float gravity = 30f;//9.81f;
+    private float gravity = 30f;
     private float crouchSpeed = 1.2f;
     private float crouchHeight = 0.2f;
     private float standingHeight;
@@ -27,10 +27,11 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private Transform mainCamera;
     [SerializeField] private Transform playerHead;
-    [SerializeField] private Transform playerLight;
+    [SerializeField] private PlayerLight playerLight;
 
     void Start()
     {
+        gameManager = GameManager.Instance;
         characterController = GetComponent<CharacterController>();
         moveAction = InputSystem.actions.FindAction("Move");
         crouchAction = InputSystem.actions.FindAction("Crouch");
@@ -42,6 +43,10 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (gameManager.IsGamePaused() || !playerLight.IsLightAlive())
+        {
+            return;
+        }
         moveValue = moveAction.ReadValue<Vector2>();
 
         BuildCrouch();
@@ -134,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
                 crouchingCameraY,
                 standingCenter.z
             );
-            playerLight.localPosition = new Vector3(
+            playerLight.transform.localPosition = new Vector3(
                 standingCenter.x,
                 crouchingCameraY,
                 standingCenter.z
@@ -146,7 +151,7 @@ public class PlayerMovement : MonoBehaviour
             characterController.radius = standingRadius;
             characterController.center = standingCenter;
             playerHead.localPosition = new Vector3(0f, 0.76f, 0f);
-            playerLight.localPosition = Vector2.zero;
+            playerLight.transform.localPosition = Vector2.zero;
         }
     }
 }
