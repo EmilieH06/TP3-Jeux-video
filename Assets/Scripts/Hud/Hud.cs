@@ -20,15 +20,21 @@ public class Hud : MonoBehaviour
     {
         gameManager = GameManager.Instance;
         quitButton.onClick.AddListener(ManageQuitGame);
-        restartButton.onClick.AddListener(ManageQuitGame);//Temp //ManageRestartGame
+        restartButton.onClick.AddListener(ManageRestartGame);
     }
 
     private void Update()
     {
         lightPercentageText.text = Mathf.Round(playerLight.GetLightPercentage()).ToString() + "%";
         ShowPauseScreen();
-        //ShowDoneScreen();
+        ShowDoneScreen();
         ShowDeadScreen();
+        ShowRestartButton();
+    }
+
+    private void ShowRestartButton()
+    {
+        restartButton.gameObject.SetActive(!playerLight.IsLightAlive() || gameManager.IsAtExit());
     }
 
     private void ShowPauseScreen()
@@ -50,27 +56,27 @@ public class Hud : MonoBehaviour
         if (!playerLight.IsLightAlive())
         {
             dead.gameObject.SetActive(true);
-            restartButton.gameObject.SetActive(true);
         }
         else
         {
             dead.gameObject.SetActive(false);
-            restartButton.gameObject.SetActive(false);
         }
     }
 
     private void ShowDoneScreen()
     {
-        if (!playerLight.IsLightAlive())
+        if (gameManager.IsAtExit())
         {
             done.gameObject.SetActive(true);
-            restartButton.gameObject.SetActive(true);
         }
         else
         {
             done.gameObject.SetActive(false);
-            restartButton.gameObject.SetActive(false);
         }
+    }
+    private void ManageRestartGame()
+    {
+        gameManager.ResetGame();
     }
 
     private void ManageQuitGame()

@@ -13,6 +13,7 @@ public class ConsumeLight : MonoBehaviour
     {
         RED,
         GREEN,
-        BLUE
+        BLUE,
+        END
     }
 }

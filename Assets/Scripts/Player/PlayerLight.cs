@@ -19,10 +19,15 @@ public class PlayerLight : MonoBehaviour
     private float lightConsumeTimer = 0f;
     private float maxLightConsumeTimer = 0.1f;
     private int lastReachedThreshold = 100;
+    private GameManager gameManager;
     void Awake()
     {
         intensity = BASE_INTENSITY;
         range = BASE_RANGE;
+    }
+    void Start()
+    {
+        gameManager = GameManager.Instance;
     }
 
     void Update()
@@ -74,6 +79,10 @@ public class PlayerLight : MonoBehaviour
 
             case ConsumeLight.LightType.BLUE:
                 OnLightBrightened(brightenBlueLightPercentage);
+                break;
+
+            case ConsumeLight.LightType.END:
+                gameManager.GotToExit();
                 break;
         }
     }

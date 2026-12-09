@@ -26,15 +26,21 @@ public class SoundManager : MonoBehaviour
     private const int MAX_AUDIO_POOL_SIZE = 10;
     private List<AudioSource> audioPool = new List<AudioSource>();
 
-    void Start()
+    void Awake()
     {
         if (instance == null)
         {
             instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         else if (instance != this)
+        {
             Destroy(gameObject);
+        }
+    }
 
+    void Start()
+    {
         //https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Pool.ObjectPool_1.html
         CreateItem();
     }
@@ -42,7 +48,7 @@ public class SoundManager : MonoBehaviour
     {
         foreach (AudioSource source in audioPool)
         {
-            if (!source.isPlaying)
+            if (source != null && !source.isPlaying)
             {
                 source.clip = null;
                 source.gameObject.SetActive(false);
@@ -67,6 +73,7 @@ public class SoundManager : MonoBehaviour
         for (int i = 0; i < MAX_AUDIO_POOL_SIZE; i++)
         {
             GameObject tempAudio = new GameObject("TempAudio");
+            tempAudio.transform.SetParent(transform);
             tempAudio.SetActive(false);
 
             AudioSource source = tempAudio.AddComponent<AudioSource>();
@@ -79,7 +86,7 @@ public class SoundManager : MonoBehaviour
         foreach (AudioSource source in audioPool)
         {
             //https://discussions.unity.com/t/checking-if-a-gameobject-is-active/644753/4
-            if (!source.gameObject.activeSelf)
+            if (source != null && !source.gameObject.activeSelf)
             {
                 return source;
             }
