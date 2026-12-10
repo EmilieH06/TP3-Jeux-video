@@ -15395,15 +15395,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4f0742686a709409c74f7260e8072e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  monsterBreathe: {fileID: 0}
-  monsterWalk: {fileID: 0}
-  monsterRun: {fileID: 0}
-  monsterEat: {fileID: 0}
-  lightFade: {fileID: 0}
-  playerWalk: {fileID: 0}
-  playerKilled: {fileID: 0}
+  monsterBreathe: {fileID: 8300000, guid: 6a4bed9e322ec9e4db775ba16ebc36e6, type: 3}
+  monsterWalk: {fileID: 8300000, guid: 0e6f4fc478cdc0543822a73368d158cc, type: 3}
+  monsterRun: {fileID: 8300000, guid: df75d6ef23b9aa747b6bb0a8f2e74638, type: 3}
+  monsterEat: {fileID: 8300000, guid: 5baae348c208db045b31f67612356b68, type: 3}
+  lightFade: {fileID: 8300000, guid: 69e4ce5d3e61aa24c96191f33a139496, type: 3}
+  playerWalk: {fileID: 8300000, guid: 0e6f4fc478cdc0543822a73368d158cc, type: 3}
+  playerKilled: {fileID: 8300000, guid: 69e4ce5d3e61aa24c96191f33a139496, type: 3}
   gameMusic: {fileID: 8300000, guid: 7a93a05f603868a4fb2c06bb66df6d0d, type: 3}
-  exitMusic: {fileID: 8300000, guid: da32a42efe943a44eb47cb3ba82ee5a1, type: 3}
+  exitMusic: {fileID: 8300000, guid: 4b8770c15923cd047bf534010e889f1f, type: 3}
   musicSource: {fileID: 330585549}
 --- !u!114 &760837117
 MonoBehaviour:
