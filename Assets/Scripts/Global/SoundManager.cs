@@ -13,6 +13,9 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip lightFade;
     [SerializeField] private AudioClip playerWalk;
     [SerializeField] private AudioClip playerKilled;
+    [SerializeField] private AudioClip gameMusic;
+    [SerializeField] private AudioClip exitMusic;
+    [SerializeField] private AudioSource musicSource;
 
     public static SoundManager Instance { get { return instance; } }
     public AudioClip MonsterBreathe { get { return monsterBreathe; } }
@@ -22,6 +25,8 @@ public class SoundManager : MonoBehaviour
     public AudioClip LightFade { get { return lightFade; } }
     public AudioClip PlayerWalk { get { return playerWalk; } }
     public AudioClip PlayerKilled { get { return playerKilled; } }
+    public AudioClip GameMusic { get { return gameMusic; } }
+    public AudioClip ExitMusic { get { return exitMusic; } }
 
     private const int MAX_AUDIO_POOL_SIZE = 10;
     private List<AudioSource> audioPool = new List<AudioSource>();
@@ -54,6 +59,52 @@ public class SoundManager : MonoBehaviour
                 source.gameObject.SetActive(false);
             }
         }
+    }
+    //https://discussions.unity.com/t/fade-out-audio-source/585912 //méthode FadeOut
+    private IEnumerator FadeOut(AudioSource audioSource, float FadeTime)
+    {
+        float startVolume = audioSource.volume;
+
+        while (audioSource.volume > 0)
+        {
+            audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
+            yield return null;
+        }
+
+        audioSource.Stop();
+        audioSource.volume = startVolume;
+    }
+    private IEnumerator FadeIn(AudioSource audioSource, float fadeTime)
+    {
+        float endVolume = audioSource.volume;
+
+        audioSource.volume = 0;
+        audioSource.Play();
+
+        while (audioSource.volume < endVolume)
+        {
+            audioSource.volume += endVolume * Time.deltaTime / fadeTime;
+            yield return null;
+        }
+
+        audioSource.volume = endVolume;
+    }
+    public void ChangeMusic(AudioClip newMusic, float fadeTime)
+    {
+        StopCoroutine("ChangeMusicCoroutine");
+        StartCoroutine(ChangeMusicCoroutine(newMusic, fadeTime));
+    }
+
+    private IEnumerator ChangeMusicCoroutine(AudioClip newMusic, float fadeTime)
+    {
+        if (musicSource.isPlaying)
+        {
+            yield return StartCoroutine(FadeOut(musicSource, fadeTime));
+        }
+
+        musicSource.clip = newMusic;
+        musicSource.loop = true;
+        yield return StartCoroutine(FadeIn(musicSource, fadeTime));
     }
 
     public void PlaySoundAtPosition(AudioClip clip, Vector3 position)
