@@ -11,7 +11,7 @@ public class EnteringConsumeLight : MonoBehaviour
             ConsumeLight consumeLight = hit.GetComponent<ConsumeLight>();
             playerLight.GiveLightEffect(consumeLight.GetLightType());
 
-            //SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.LightFaint, hit.transform.position);
+            SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.LightFade, hit.transform.position, 1f);
             hit.gameObject.SetActive(false);
         }
     }

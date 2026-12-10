@@ -19,6 +19,7 @@ public class PlayerLight : MonoBehaviour
     private float lightConsumeTimer = 0f;
     private float maxLightConsumeTimer = 0.1f;
     private int lastReachedThreshold = 100;
+    private bool hasPlayedDeadSound = false;
     private GameManager gameManager;
     void Awake()
     {
@@ -33,7 +34,11 @@ public class PlayerLight : MonoBehaviour
     void Update()
     {
         OnLightConsume();
-        IsLightAlive();
+        if(!IsLightAlive() && !hasPlayedDeadSound)
+        {
+            SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.PlayerKilled, gameObject.transform.position, 1f);
+            hasPlayedDeadSound = true;
+        }
     }
 
     void OnLightConsume()

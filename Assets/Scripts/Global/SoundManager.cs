@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
@@ -74,9 +75,9 @@ public class SoundManager : MonoBehaviour
         audioSource.Stop();
         audioSource.volume = startVolume;
     }
-    private IEnumerator FadeIn(AudioSource audioSource, float fadeTime)
+    private IEnumerator FadeIn(AudioSource audioSource, float fadeTime, float volume)
     {
-        float endVolume = audioSource.volume;
+        float endVolume = volume;
 
         audioSource.volume = 0;
         audioSource.Play();
@@ -89,13 +90,20 @@ public class SoundManager : MonoBehaviour
 
         audioSource.volume = endVolume;
     }
-    public void ChangeMusic(AudioClip newMusic, float fadeTime)
+    public void ChangeMusic(AudioClip newMusic, float fadeTime, float volume)
     {
         StopCoroutine("ChangeMusicCoroutine");
-        StartCoroutine(ChangeMusicCoroutine(newMusic, fadeTime));
+
+        if (musicSource == null)
+        {
+            Debug.Log("isnull"); //j'entre ici...???
+            return;
+        }  
+
+        StartCoroutine(ChangeMusicCoroutine(newMusic, fadeTime, volume));
     }
 
-    private IEnumerator ChangeMusicCoroutine(AudioClip newMusic, float fadeTime)
+    private IEnumerator ChangeMusicCoroutine(AudioClip newMusic, float fadeTime, float volume)
     {
         if (musicSource.isPlaying)
         {
@@ -104,17 +112,17 @@ public class SoundManager : MonoBehaviour
 
         musicSource.clip = newMusic;
         musicSource.loop = true;
-        yield return StartCoroutine(FadeIn(musicSource, fadeTime));
+        yield return StartCoroutine(FadeIn(musicSource, fadeTime, volume));
     }
 
-    public void PlaySoundAtPosition(AudioClip clip, Vector3 position)
+    public void PlaySoundAtPosition(AudioClip clip, Vector3 position, float volume)
     {
         AudioSource audio = GetAvailableAudioSource();
         audio.transform.position = position;
 
         audio.clip = clip;
         audio.gameObject.SetActive(true);
-        audio.PlayOneShot(audio.clip, 1f);
+        audio.PlayOneShot(audio.clip, volume);
     }
 
     //https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Pool.ObjectPool_1.html
@@ -128,6 +136,7 @@ public class SoundManager : MonoBehaviour
             tempAudio.SetActive(false);
 
             AudioSource source = tempAudio.AddComponent<AudioSource>();
+            source.spatialBlend = 0.5f;
             audioPool.Add(source);
         }
     }

@@ -24,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
     private bool isCrouching;
     private float vecticalMovement = 0f;
     private float crouchingCameraY = -0.5f;
+    private float stepSoundTime = 0f;
+    private const float TIME_BEFORE_STEP_SOUND = 0.7f;
 
     [SerializeField] private Transform mainCamera;
     [SerializeField] private Transform playerHead;
@@ -83,6 +85,13 @@ public class PlayerMovement : MonoBehaviour
             float originalMovementMagnitude = direction.magnitude;
             direction.x = directionWithCamera.x * tempSpeed * originalMovementMagnitude * Time.deltaTime;
             direction.z = directionWithCamera.z * tempSpeed * originalMovementMagnitude * Time.deltaTime;
+
+            stepSoundTime += Time.deltaTime;
+            if (stepSoundTime >= TIME_BEFORE_STEP_SOUND)
+            {
+                SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.PlayerWalk, direction, 0.5f);
+                stepSoundTime = 0f;
+            }
         }
         else
         {
