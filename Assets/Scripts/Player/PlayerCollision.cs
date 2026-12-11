@@ -35,7 +35,6 @@ public class PlayerCollision : MonoBehaviour
     private void OnEntering()
     {
         isEntering = true;
-        //GameStart
         SoundManager.Instance.ChangeMusic(SoundManager.Instance.GameMusic, MUSIC_FADE_TIME, GAME_MUSIC_VOLUME);
     }
     private void OnExiting()
@@ -55,7 +54,7 @@ public class PlayerCollision : MonoBehaviour
     }
     public bool IsEntering()
     {
-        return isExiting;
+        return isEntering;
     }
     public bool IsExiting()
     {

@@ -5,6 +5,7 @@ public class PlayerLight : MonoBehaviour
 {
     //https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/lighting-reference/lighting-window
     [SerializeField] private Light playerLight;
+    [SerializeField] private PlayerCollision playerCollision;
     [SerializeField, Range(100f, 0f)] private float lightPercentage;
     [SerializeField, Range(100f, 0f)] private float brightenRedLightPercentage = 25f;
     [SerializeField, Range(100f, 0f)] private float brightenBlueLightPercentage = 15f;
@@ -17,7 +18,7 @@ public class PlayerLight : MonoBehaviour
     private const float MIN_INTENSITY = 0.1f;
     private float intensity;
     private float lightConsumeTimer = 0f;
-    private float maxLightConsumeTimer = 0.1f;
+    private float maxLightConsumeTimer = 0.15f;
     private int lastReachedThreshold = 100;
     private bool hasPlayedDeadSound = false;
     private GameManager gameManager;
@@ -34,15 +35,24 @@ public class PlayerLight : MonoBehaviour
     void Update()
     {
         OnLightConsume();
-        if(!IsLightAlive() && !hasPlayedDeadSound)
+        HasDied();
+    }
+
+    private void HasDied()
+    {
+        if (!IsLightAlive() && !hasPlayedDeadSound)
         {
             SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.PlayerKilled, gameObject.transform.position, 1f);
             hasPlayedDeadSound = true;
         }
     }
 
-    void OnLightConsume()
+    private void OnLightConsume()
     {
+        if (!playerCollision.IsEntering())
+        {
+            return;
+        }
         lightConsumeTimer += Time.deltaTime;
 
         if (maxLightConsumeTimer < lightConsumeTimer)
@@ -65,7 +75,7 @@ public class PlayerLight : MonoBehaviour
             {
                 lastReachedThreshold = currentThreshold;
 
-                maxLightConsumeTimer += 0.05f;
+                maxLightConsumeTimer += 0.02f;
             }
         }
     }

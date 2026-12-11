@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 1756335978664736958}
   - component: {fileID: 7100102348450554288}
   - component: {fileID: 3054662790580683557}
+  - component: {fileID: -4738263161692079542}
   m_Layer: 11
   m_Name: BlueLight
   m_TagString: Lights
@@ -286,6 +287,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 50
   m_Center: {x: -55, y: 0, z: 0}
+--- !u!114 &-4738263161692079542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7371505323506445603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9fa32a4e9561154491f53308b66dbd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RespawnConsumeLight
 --- !u!1 &7750145196379551613
 GameObject:
   m_ObjectHideFlags: 0
