@@ -41,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
         standingHeight = characterController.height;
         standingCenter = characterController.center; 
         standingRadius = characterController.radius;
+
+        transform.rotation = Quaternion.Euler(0f, 180f, 0f);
     }
 
     void Update()

@@ -96,9 +96,23 @@ public class SoundManager : MonoBehaviour
 
         if (musicSource == null)
         {
-            Debug.Log("isnull"); //j'entre ici...???
-            return;
-        }  
+            //https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/camera/main
+            Camera mainCamera = Camera.main;
+
+            if (mainCamera == null)
+            {
+                Debug.LogError("Cannot find Main Camera.");
+                return;
+            }
+
+            musicSource = mainCamera.GetComponent<AudioSource>();
+
+            if (musicSource == null)
+            {
+                Debug.LogError("Cannot find AudioSource!");
+                return;
+            }
+        }
 
         StartCoroutine(ChangeMusicCoroutine(newMusic, fadeTime, volume));
     }
