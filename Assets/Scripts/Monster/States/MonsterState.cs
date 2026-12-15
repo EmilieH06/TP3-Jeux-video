@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public abstract class MonsterState : MonoBehaviour
 {
@@ -6,6 +7,7 @@ public abstract class MonsterState : MonoBehaviour
     protected MonsterStateMachine monsterStateMachine;
     protected MonsterBlackboard blackboard;
     protected bool isMoving;
+    protected NavMeshAgent agent;
     protected IDestination destination;
 
     void Awake()
@@ -13,12 +15,14 @@ public abstract class MonsterState : MonoBehaviour
         monster = GetComponent<Monster>();
         monsterStateMachine = GetComponent<MonsterStateMachine>();
         blackboard = GetComponent<MonsterBlackboard>();
+        //https://discussions.unity.com/t/how-do-i-change-nav-mesh-agent-speed-with-c-script/177347
+        agent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
     {
-        ManageStateChange();
         Act();
+        ManageStateChange();
     }
 
     public abstract void ManageStateChange();
@@ -26,6 +30,7 @@ public abstract class MonsterState : MonoBehaviour
 
     protected bool CanSeePlayer()
     {
+        blackboard.DetectPlayer();
         return blackboard.LastSeenPlayer != null;
     }
 
@@ -40,5 +45,9 @@ public abstract class MonsterState : MonoBehaviour
     {
         monster.CancelNavigate();
         isMoving = false;
+    }
+    protected void SetSpeed(float newSpeed)
+    {
+        agent.speed = newSpeed;
     }
 }

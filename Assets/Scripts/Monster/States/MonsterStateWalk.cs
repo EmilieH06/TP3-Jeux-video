@@ -4,6 +4,7 @@ public class MonsterStateWalk : MonsterState
 {
     [SerializeField, Range(0f, 1f)]
     private int walkChance = 75;
+    private float speed = 1.0f;
 
     public override void ManageStateChange()
     {
@@ -29,8 +30,7 @@ public class MonsterStateWalk : MonsterState
             blackboard.HasDestination = false;
 
             //https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Random.Range.html
-            int random = Random.Range(0, 100);
-            if (random < walkChance)
+            if (Random.Range(0, 100) < walkChance)
             {
                 monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Walk);
             }
@@ -42,5 +42,6 @@ public class MonsterStateWalk : MonsterState
     }
     public override void Act()
     {
+        SetSpeed(speed);
     }
 }

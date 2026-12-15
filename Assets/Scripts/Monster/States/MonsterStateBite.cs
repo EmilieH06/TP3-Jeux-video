@@ -2,18 +2,13 @@ using UnityEngine;
 
 public class MonsterStateBite : MonsterState
 {
-    [SerializeField, Min(0)] private float biteDuration = 1f;
+    private float biteTime = 2f;
     private float biteTimer;
+    private float biteAttack = 5f;
 
     public override void ManageStateChange()
     {
-        if (!CanSeePlayer())
-        {
-            monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Walk);
-            return;
-        }
-
-        if (!monster.IsCloseTo(blackboard.LastSeenPlayer.transform.position))
+        if (!monster.IsCloseToPlayer(blackboard.LastSeenPlayer.transform.position))
         {
             monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Run);
         }
@@ -23,9 +18,10 @@ public class MonsterStateBite : MonsterState
     {
         biteTimer += Time.deltaTime;
 
-        if (biteTimer >= biteDuration)
+        if (biteTimer >= biteTime)
         {
-            monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Run);
+            blackboard.LastSeenPlayer.OnLightReduce(biteAttack);
+            biteTimer = 0f;
         }
     }
 }

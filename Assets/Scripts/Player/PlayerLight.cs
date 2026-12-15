@@ -11,6 +11,7 @@ public class PlayerLight : MonoBehaviour
     [SerializeField, Range(100f, 0f)] private float brightenBlueLightPercentage = 15f;
     [SerializeField, Range(100f, 0f)] private float brightenGreenLightPercentage = 20f;
     private const float MAX_LIGHT_PERCENTAGE = 100f;
+    private const float MIN_LIGHT_PERCENTAGE = 0f;
     private const float BASE_RANGE = 5f;
     private const float MIN_RANGE = 1f;
     private float range;
@@ -108,6 +109,14 @@ public class PlayerLight : MonoBehaviour
         if (lightPercentage > MAX_LIGHT_PERCENTAGE)
         {
             lightPercentage = MAX_LIGHT_PERCENTAGE;
+        }
+    }
+    public void OnLightReduce(float percentage)
+    {
+        lightPercentage -= percentage;
+        if (lightPercentage < MIN_LIGHT_PERCENTAGE)
+        {
+            lightPercentage = MIN_LIGHT_PERCENTAGE;
         }
     }
 

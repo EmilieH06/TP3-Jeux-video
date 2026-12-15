@@ -4,7 +4,8 @@ using UnityEngine.AI;
 
 public class Monster : MonoBehaviour, IDestination
 {
-    [SerializeField, Min(0)] private float destinationReachedDistance = 0.3f;
+    private float destinationReachedDistance = 1f;
+    private float playerDistance = 1.5f;
     private MonsterStateMachine stateMachine;
     private MonsterBlackboard blackboard;
     private NavMeshAgent navMeshAgent;
@@ -51,8 +52,12 @@ public class Monster : MonoBehaviour, IDestination
         navMeshAgent.ResetPath();
     }
 
-    public bool IsCloseTo(Vector3 position)
+    public bool IsCloseToDestination(Vector3 position)
     {
-        return Vector3.Distance(transform.position, position) < destinationReachedDistance;
+        return (transform.position - position).sqrMagnitude < destinationReachedDistance * destinationReachedDistance;
+    }
+    public bool IsCloseToPlayer(Vector3 position)
+    {
+        return (transform.position - position).sqrMagnitude < playerDistance * playerDistance;
     }
 }

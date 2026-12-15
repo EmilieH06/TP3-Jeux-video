@@ -4,36 +4,52 @@ public class MonsterStateRun : MonsterState
 {
     private float updateDestinationTimer;
     private const float UpdateDestinationInterval = 0.2f;
+    private float loseSightTime = 3f;
+    private float loseSightTimer;
+    private Vector3 lastKnownPlayerPosition;
+    private bool hasLastKnownPosition;
+    private float speed = 1.4f;
 
     public override void ManageStateChange()
     {
-        if (!CanSeePlayer())
+        if (CanSeePlayer())
         {
-            StopNavigation();
-            blackboard.HasDestination = false;
-            monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Walk);
-            return;
+            lastKnownPlayerPosition = blackboard.LastSeenPlayer.transform.position;
+            hasLastKnownPosition = true;
+
+            loseSightTimer = loseSightTime;
+
+            if (monster.IsCloseToPlayer(lastKnownPlayerPosition))
+            {
+                StopNavigation();
+                monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Bite);
+                return;
+            }
         }
-
-        Vector3 playerPosition = blackboard.LastSeenPlayer.transform.position;
-
-        if (monster.IsCloseTo(playerPosition))
+        else
         {
-            StopNavigation();
-            monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Bite);
-            return;
+            loseSightTimer -= Time.deltaTime;
+
+            if (!hasLastKnownPosition || loseSightTimer <= 0f)
+            {
+                StopNavigation();
+                blackboard.HasDestination = false;
+                monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Walk);
+                return;
+            }
         }
 
         updateDestinationTimer -= Time.deltaTime;
 
         if (updateDestinationTimer <= 0f)
         {
-            monster.NavigateTo(playerPosition);
+            monster.NavigateTo(lastKnownPlayerPosition);
             updateDestinationTimer = UpdateDestinationInterval;
         }
     }
 
     public override void Act()
     {
+        SetSpeed(speed);
     }
 }

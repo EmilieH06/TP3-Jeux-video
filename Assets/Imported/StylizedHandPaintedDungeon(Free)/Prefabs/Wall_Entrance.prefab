@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -5720268374897114667}
   - component: {fileID: -439330335635732189}
   - component: {fileID: -6287007276760525042}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Entrance
   m_TagString: Untagged
   m_Icon: {fileID: 0}

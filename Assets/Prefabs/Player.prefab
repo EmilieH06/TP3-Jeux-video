@@ -131,6 +131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerLight: {fileID: 8029772738546508205}
+  playerCollision: {fileID: 1092447712371478169}
   lightPercentage: 100
   brightenRedLightPercentage: 25
   brightenBlueLightPercentage: 15
