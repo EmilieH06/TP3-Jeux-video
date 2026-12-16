@@ -39,12 +39,7 @@ public class RespawnConsumeLight : MonoBehaviour
             timer += Time.deltaTime;
 
             float percentage = Mathf.Clamp01(timer / respawnTimer);
-
-            light.intensity = Mathf.Lerp(
-                0f,
-                originalIntensity,
-                percentage
-            );
+            light.intensity = Mathf.Lerp(0f, originalIntensity, percentage);
 
             yield return null;
         }

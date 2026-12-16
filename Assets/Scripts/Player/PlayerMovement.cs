@@ -26,6 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private float crouchingCameraY = -0.5f;
     private float stepSoundTime = 0f;
     private const float TIME_BEFORE_STEP_SOUND = 0.7f;
+    private float volume = 0.5f;
 
     [SerializeField] private Transform mainCamera;
     [SerializeField] private Transform playerHead;
@@ -91,7 +92,7 @@ public class PlayerMovement : MonoBehaviour
             stepSoundTime += Time.deltaTime;
             if (stepSoundTime >= TIME_BEFORE_STEP_SOUND)
             {
-                SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.PlayerWalk, direction, 0.5f);
+                SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.PlayerWalk, transform.position, volume);
                 stepSoundTime = 0f;
             }
         }
@@ -115,11 +116,9 @@ public class PlayerMovement : MonoBehaviour
     private void BuildCrouch()
     {
         //https://discussions.unity.com/t/how-do-i-crouch/526416/15
-        if (crouchAction.IsPressed())
-        {
-            isCrouching = true;
-        }
-        else
+        bool wantsToCrouch = crouchAction.IsPressed();
+
+        if (!wantsToCrouch && isCrouching)
         {
             //https://stackoverflow.com/questions/72368769/how-to-check-if-there-is-a-ceiling-above-the-player
             bool ceilingAbove = Physics.Raycast(
@@ -128,11 +127,18 @@ public class PlayerMovement : MonoBehaviour
                 standingHeight
             );
 
-            if (!ceilingAbove)
+            if (ceilingAbove)
             {
-                isCrouching = false;
+                wantsToCrouch = true;
             }
         }
+
+        if (wantsToCrouch == isCrouching)
+        {
+            return;
+        }
+
+        isCrouching = wantsToCrouch;
 
         if (isCrouching)
         {
@@ -146,10 +152,11 @@ public class PlayerMovement : MonoBehaviour
             );
 
             playerHead.localPosition = new Vector3(
-                standingCenter.x, 
+                standingCenter.x,
                 crouchingCameraY,
                 standingCenter.z
             );
+
             playerLight.transform.localPosition = new Vector3(
                 standingCenter.x,
                 crouchingCameraY,
@@ -161,8 +168,9 @@ public class PlayerMovement : MonoBehaviour
             characterController.height = standingHeight;
             characterController.radius = standingRadius;
             characterController.center = standingCenter;
+
             playerHead.localPosition = new Vector3(0f, 0.76f, 0f);
-            playerLight.transform.localPosition = Vector2.zero;
+            playerLight.transform.localPosition = Vector3.zero;
         }
     }
 }

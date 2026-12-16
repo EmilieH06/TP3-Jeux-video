@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
@@ -16,12 +15,7 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnTriggerEnter(Collider collider)
     {
-        if (collider.gameObject.CompareTag("Monster") && !isTakingDamage)
-        {
-            OnTakeDamage(collider.gameObject);
-            SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.MonsterEat, collider.gameObject.transform.position, 1f);
-        }
-        else if (collider.gameObject.CompareTag("Entrance") && !isEntering)
+        if (collider.gameObject.CompareTag("Entrance") && !isEntering)
         {
             OnEntering();
             collider.gameObject.SetActive(false);

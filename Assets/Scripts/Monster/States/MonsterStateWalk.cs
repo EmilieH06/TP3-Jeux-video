@@ -6,6 +6,10 @@ public class MonsterStateWalk : MonsterState
     private int walkChance = 75;
     private float speed = 1.0f;
 
+    private float stepSoundTime = 0f;
+    private const float TIME_BEFORE_STEP_SOUND = 0.7f;
+    private float volume = 0.5f;
+
     public override void ManageStateChange()
     {
         if (CanSeePlayer())
@@ -43,5 +47,18 @@ public class MonsterStateWalk : MonsterState
     public override void Act()
     {
         SetSpeed(speed);
+    }
+
+    public override void MakeSound()
+    {
+        if (isMoving)
+        {
+            stepSoundTime += Time.deltaTime;
+            if (stepSoundTime >= TIME_BEFORE_STEP_SOUND)
+            {
+                SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.MonsterWalk, transform.position, volume);
+                stepSoundTime = 0f;
+            }
+        }
     }
 }

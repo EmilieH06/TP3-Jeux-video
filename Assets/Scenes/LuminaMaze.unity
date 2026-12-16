@@ -6790,9 +6790,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 4e59227415ed7d142a6a3b23959a0436, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -14391,7 +14391,7 @@ MonoBehaviour:
   monsterBreathe: {fileID: 8300000, guid: 6a4bed9e322ec9e4db775ba16ebc36e6, type: 3}
   monsterWalk: {fileID: 8300000, guid: 0e6f4fc478cdc0543822a73368d158cc, type: 3}
   monsterRun: {fileID: 8300000, guid: df75d6ef23b9aa747b6bb0a8f2e74638, type: 3}
-  monsterEat: {fileID: 8300000, guid: 5baae348c208db045b31f67612356b68, type: 3}
+  monsterBite: {fileID: 8300000, guid: 5baae348c208db045b31f67612356b68, type: 3}
   lightFade: {fileID: 8300000, guid: 69e4ce5d3e61aa24c96191f33a139496, type: 3}
   playerWalk: {fileID: 8300000, guid: 0e6f4fc478cdc0543822a73368d158cc, type: 3}
   playerKilled: {fileID: 8300000, guid: 69e4ce5d3e61aa24c96191f33a139496, type: 3}
@@ -43742,7 +43742,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 0}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

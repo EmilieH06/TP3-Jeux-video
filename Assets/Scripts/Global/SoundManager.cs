@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
@@ -10,7 +9,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip monsterBreathe;
     [SerializeField] private AudioClip monsterWalk;
     [SerializeField] private AudioClip monsterRun;
-    [SerializeField] private AudioClip monsterEat;
+    [SerializeField] private AudioClip monsterBite;
     [SerializeField] private AudioClip lightFade;
     [SerializeField] private AudioClip playerWalk;
     [SerializeField] private AudioClip playerKilled;
@@ -22,7 +21,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip MonsterBreathe { get { return monsterBreathe; } }
     public AudioClip MonsterWalk { get { return monsterWalk; } }
     public AudioClip MonsterRun { get { return monsterRun; } }
-    public AudioClip MonsterEat { get { return monsterEat; } }
+    public AudioClip MonsterBite { get { return monsterBite; } }
     public AudioClip LightFade { get { return lightFade; } }
     public AudioClip PlayerWalk { get { return playerWalk; } }
     public AudioClip PlayerKilled { get { return playerKilled; } }

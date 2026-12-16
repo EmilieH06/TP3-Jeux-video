@@ -22,11 +22,13 @@ public abstract class MonsterState : MonoBehaviour
     void Update()
     {
         Act();
+        MakeSound();
         ManageStateChange();
     }
 
     public abstract void ManageStateChange();
     public abstract void Act();
+    public abstract void MakeSound();
 
     protected bool CanSeePlayer()
     {

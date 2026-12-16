@@ -10,6 +10,10 @@ public class MonsterStateRun : MonsterState
     private bool hasLastKnownPosition;
     private float speed = 1.4f;
 
+    private float stepSoundTime = 0f;
+    private const float TIME_BEFORE_STEP_SOUND = 0.5f;
+    private float volume = 0.5f;
+
     public override void ManageStateChange()
     {
         if (CanSeePlayer())
@@ -43,6 +47,7 @@ public class MonsterStateRun : MonsterState
 
         if (updateDestinationTimer <= 0f)
         {
+            isMoving = true;
             monster.NavigateTo(lastKnownPlayerPosition);
             updateDestinationTimer = UpdateDestinationInterval;
         }
@@ -51,5 +56,18 @@ public class MonsterStateRun : MonsterState
     public override void Act()
     {
         SetSpeed(speed);
+    }
+
+    public override void MakeSound()
+    {
+        if (isMoving)
+        {
+            stepSoundTime += Time.deltaTime;
+            if (stepSoundTime >= TIME_BEFORE_STEP_SOUND)
+            {
+                SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.MonsterRun, transform.position, volume);
+                stepSoundTime = 0f;
+            }
+        }
     }
 }

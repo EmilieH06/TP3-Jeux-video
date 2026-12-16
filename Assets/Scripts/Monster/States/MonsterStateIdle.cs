@@ -6,6 +6,10 @@ public class MonsterStateIdle : MonsterState
     private float idleTimer;
     private int walkChance = 75;
 
+    private float breathSoundTime = 0f;
+    private const float TIME_BEFORE_BREATH_SOUND = 3f;
+    private float volume = 0.5f;
+
     public override void ManageStateChange()
     {
         if (CanSeePlayer())
@@ -34,5 +38,14 @@ public class MonsterStateIdle : MonsterState
     }
     public override void Act()
     {
+    }
+    public override void MakeSound()
+    {
+        breathSoundTime += Time.deltaTime;
+        if (breathSoundTime >= TIME_BEFORE_BREATH_SOUND)
+        {
+            SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.MonsterBreathe, transform.position, volume);
+            breathSoundTime = 0f;
+        }
     }
 }
