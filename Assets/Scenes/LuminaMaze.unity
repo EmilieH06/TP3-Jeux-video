@@ -5809,6 +5809,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: RedLight (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3349644544115673179, guid: 1159223e7d01c6f4b825e69318fddbcf, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 77141669}
+    - target: {fileID: 3349644544115673179, guid: 1159223e7d01c6f4b825e69318fddbcf, type: 3}
+      propertyPath: playerLight
+      value: 
+      objectReference: {fileID: 77141673}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23609,7 +23617,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 3072
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -25479,6 +25487,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: RedLight (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3349644544115673179, guid: 1159223e7d01c6f4b825e69318fddbcf, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 77141669}
+    - target: {fileID: 3349644544115673179, guid: 1159223e7d01c6f4b825e69318fddbcf, type: 3}
+      propertyPath: playerLight
+      value: 
+      objectReference: {fileID: 77141673}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43740,10 +43756,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7006082928856874808, guid: 019294a672563f045838ab945272db33, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
