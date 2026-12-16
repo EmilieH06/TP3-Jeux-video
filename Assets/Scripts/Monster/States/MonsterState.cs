@@ -51,5 +51,6 @@ public abstract class MonsterState : MonoBehaviour
     protected void SetSpeed(float newSpeed)
     {
         agent.speed = newSpeed;
+        monster.Animator.SetFloat("Speed", newSpeed);
     }
 }

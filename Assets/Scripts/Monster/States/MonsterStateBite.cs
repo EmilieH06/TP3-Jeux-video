@@ -11,12 +11,15 @@ public class MonsterStateBite : MonsterState
     {
         if (!monster.IsCloseToPlayer(blackboard.LastSeenPlayer.transform.position))
         {
+            monster.Animator.SetBool("IsAttacking", false);
             monsterStateMachine.ChangeMonsterState(MonsterStateMachine.MonsterNextState.Run);
         }
     }
 
     public override void Act()
     {
+        monster.Animator.SetBool("IsAttacking", true);
+
         biteTimer += Time.deltaTime;
 
         if (biteTimer >= biteTime)

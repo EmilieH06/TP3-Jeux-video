@@ -5,6 +5,7 @@ public class MonsterStateIdle : MonsterState
     private float idleTime = 3f;
     private float idleTimer;
     private int walkChance = 75;
+    private float speed = 0f;
 
     private float breathSoundTime = 0f;
     private const float TIME_BEFORE_BREATH_SOUND = 3f;
@@ -38,6 +39,7 @@ public class MonsterStateIdle : MonsterState
     }
     public override void Act()
     {
+        SetSpeed(speed);
     }
     public override void MakeSound()
     {

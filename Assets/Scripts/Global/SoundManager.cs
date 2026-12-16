@@ -149,7 +149,7 @@ public class SoundManager : MonoBehaviour
             tempAudio.SetActive(false);
 
             AudioSource source = tempAudio.AddComponent<AudioSource>();
-            source.spatialBlend = 0.5f;
+            source.spatialBlend = 1f;
             audioPool.Add(source);
         }
     }

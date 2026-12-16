@@ -17,6 +17,9 @@ public class Monster : MonoBehaviour, IDestination
     public Vector3 Position => transform.position;
     public bool IsAvailable => isActiveAndEnabled && collider.enabled;
     public bool HasReachedDestination => !navMeshAgent.pathPending && navMeshAgent.remainingDistance <= destinationReachedDistance;
+    
+    private Animator animator;
+    public Animator Animator => animator;
 
     private void Awake()
     {
@@ -24,6 +27,7 @@ public class Monster : MonoBehaviour, IDestination
         blackboard = GetComponent<MonsterBlackboard>();
         navMeshAgent = GetComponent<NavMeshAgent>();
         collider = GetComponent<CapsuleCollider>();
+        animator = GetComponent<Animator>();
     }
 
     public void NavigateTo(IDestination destination)
