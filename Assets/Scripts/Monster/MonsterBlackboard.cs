@@ -82,6 +82,6 @@ public class MonsterBlackboard : MonoBehaviour, IDestination
         direction.y = 0f;
 
         Quaternion targetRotation = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 25f * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 15f * Time.deltaTime);
     }
 }

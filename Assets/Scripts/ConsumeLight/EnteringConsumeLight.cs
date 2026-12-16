@@ -12,14 +12,20 @@ public class EnteringConsumeLight : MonoBehaviour
     {
         if (hit.gameObject.CompareTag("Lights"))
         {
+            RespawnConsumeLight respawn = hit.GetComponent<RespawnConsumeLight>();
+
+            if (respawn != null && respawn.IsRespawning())
+            {
+                return;
+            }
+
             ConsumeLight consumeLight = hit.GetComponent<ConsumeLight>();
             playerLight.GiveLightEffect(consumeLight.GetLightType());
 
             SoundManager.Instance.PlaySoundAtPosition(SoundManager.Instance.LightFade, hit.transform.position, volume);
-            
-            if (hit.GetComponent<RespawnConsumeLight>() != null)
+
+            if (respawn != null)
             {
-                RespawnConsumeLight respawn = hit.GetComponent<RespawnConsumeLight>();
                 respawn.HasBeenConsumed(RESPAWN_TIMER);
             }
         }
